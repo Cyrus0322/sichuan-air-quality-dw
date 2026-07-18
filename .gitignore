@@ -1,0 +1,22 @@
+# gitignore 文件
+# 数据文件太大，不上传
+data/*.csv
+
+# 日志
+logs/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 配置文件（如果你用了config.example.py做模板，这里保留）
+config.py
+
+# 虚拟环境
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
