@@ -43,7 +43,7 @@ pip install -r requirements.txt
 
 ### 2. 数据库配置 (核心)
 > ⚠️ **安全提醒**：请不要将真实的数据库密码提交到 GitHub！
-修改项目中的 `config.py` 文件，填入你自己的 MySQL 连接信息：
+修改项目中的 `configexample.py` 文件，填入你自己的 MySQL 连接信息：
 ```python
 DB_CONFIG = {
     'host': 'localhost',
@@ -52,9 +52,9 @@ DB_CONFIG = {
     'database': 'air_quality_dw',
 }
 ```
-*(建议：可以保留一个 `config.example.py` 模板，真实的 `config.py` 忽略在 `.gitignore` 中)*
 
-### 3. 初始化数据表
+
+### 3. 初始化数据表(以DBeaver为例)
 打开 DBeaver 连接你的 MySQL，执行 `sql/init.sql` 脚本，这将创建全部 11 张数仓表。
 
 ### 4. 运行爬虫
@@ -75,7 +75,7 @@ python scheduler.py
 python scheduler.py --schedule
 ```
 
-## ✨ 项目亮点
+## ✨ 项目特点
 - ✅ **四层标准数仓**：ODS→DWD→DWS→ADS，职责边界清晰，数据流转全程可追溯。
 - ✅ **严谨的数据质量管控**：只标记异常值而不暴力删除，完整保留数据审计链条。
 - ✅ **完善的 ETL 日志系统**：每次处理结果同步记录到数据库 + 本地文件，支持历史问题回溯。
